@@ -130,4 +130,4 @@ Si le compte SQL ne dispose pas des droits CREATE/ALTER, exécuter `node --env-f
 
 ## Documentation Scrum
 
-La [rétro-ingénierie Scrum et ses 31 user stories](rapports/RETRO_INGENIERIE_SCRUM_USER_STORIES.md) relie les sprints initiaux et les évolutions ultérieures aux besoins, critères d’acceptation, tâches, preuves techniques et réserves. Les lots reconstitués sont explicitement distingués des sprints historiques.
+Les 31 user stories relie les sprints initiaux et les évolutions ultérieures aux besoins, critères d’acceptation, tâches, preuves techniques et réserves. Les lots reconstitués sont explicitement distingués des sprints historiques.

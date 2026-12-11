@@ -1,0 +1,59 @@
+-- Lab vivant TVC22 : installation dans une NOUVELLE base (aucune suppression).
+CREATE DATABASE IF NOT EXISTS lab_vivant CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE lab_vivant;
+CREATE TABLE IF NOT EXISTS users (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ email VARCHAR(254) NOT NULL UNIQUE,
+ name VARCHAR(120) NOT NULL,
+ password_hash VARCHAR(255) NOT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS sessions (
+ token_hash CHAR(64) PRIMARY KEY,
+ user_id INT UNSIGNED NOT NULL,
+ expires_at DATETIME NOT NULL,
+ FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+ INDEX(expires_at)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS categories (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL UNIQUE
+) ENGINE=InnoDB;
+INSERT IGNORE INTO categories(name) VALUES (''), ('Expérimentation'), ('Participation'), ('Co-création');
+CREATE TABLE IF NOT EXISTS projects (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ title VARCHAR(255) NOT NULL,
+ summary VARCHAR(600) NOT NULL,
+ description TEXT NOT NULL,
+ objectives TEXT NOT NULL,
+ results TEXT NOT NULL,
+ status ENUM('a_venir','en_cours','termine') NOT NULL DEFAULT 'a_venir',
+ category VARCHAR(100) NOT NULL DEFAULT '',
+ client VARCHAR(200) NOT NULL DEFAULT '',
+ team TEXT NOT NULL,
+ location VARCHAR(200) NOT NULL DEFAULT '',
+ start_date DATE NULL,
+ end_date DATE NULL,
+ budget DECIMAL(12,2) NULL,
+ budget_public BOOLEAN NOT NULL DEFAULT FALSE,
+ progress TINYINT UNSIGNED NOT NULL DEFAULT 0,
+ image_url VARCHAR(2000) NOT NULL DEFAULT '',
+ published BOOLEAN NOT NULL DEFAULT FALSE,
+ created_by INT UNSIGNED NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ FOREIGN KEY(created_by) REFERENCES users(id) ON DELETE SET NULL,
+ CONSTRAINT fk_projects_category FOREIGN KEY(category) REFERENCES categories(name) ON UPDATE CASCADE ON DELETE RESTRICT,
+ CHECK(progress <= 100), CHECK(budget IS NULL OR budget >= 0),
+ CHECK(end_date IS NULL OR start_date IS NULL OR end_date >= start_date),
+ INDEX(status, published)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS milestones (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ project_id INT UNSIGNED NOT NULL,
+ title VARCHAR(255) NOT NULL,
+ due_date DATE NULL,
+ completed BOOLEAN NOT NULL DEFAULT FALSE,
+ FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
+ INDEX(project_id, due_date)
+) ENGINE=InnoDB;

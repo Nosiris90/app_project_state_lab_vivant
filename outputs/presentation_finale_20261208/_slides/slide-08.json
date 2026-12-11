@@ -1,0 +1,23 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/1deaqp","index":7,"layout":{"id":"ly/fmd83ah0","name":"Contenu"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/l4vu1cj6","kind":"shape","position":{"left":814,"top":337.5,"width":50,"height":0},"geometry":"straightConnector1","lineColor":"#5146FF","lineWidth":3},
+{"id":"sh/0jmts7il","kind":"shape","position":{"left":414,"top":337.5,"width":50,"height":0},"geometry":"straightConnector1","lineColor":"#5146FF","lineWidth":3},
+{"id":"sh/8n6ps3q9","kind":"textbox","name":"Title","position":{"left":64,"top":49,"width":1152,"height":66},"text":"Trois couches pour un parcours complet","style":{"fontSize":42.67,"typeface":"Arial","color":"#10182F","bold":true}},
+{"id":"sh/7mxozypo","kind":"textbox","name":"Subtitle","position":{"left":64,"top":125,"width":1130,"height":65},"text":"Exemple : enregistrer un nouveau projet","style":{"fontSize":24,"typeface":"Arial","color":"#536078"}},
+{"id":"sh/6l47qt83","kind":"textbox","name":"Source","position":{"left":113,"top":668,"width":1040,"height":23},"text":"Source : documentation et code du projet","style":{"fontSize":12,"typeface":"Arial","color":"#536078"}},
+{"id":"sh/lkv6x87i","kind":"shape","position":{"left":64,"top":260,"width":350,"height":155},"geometry":"rect","fillColor":"#F5F6FA","lineWidth":0},
+{"id":"sh/kzmpo3qx","kind":"textbox","name":"Panel heading","position":{"left":86,"top":280,"width":310,"height":42},"text":"Interface","style":{"fontSize":30.67,"typeface":"Arial","color":"#10182F","bold":true},"geometry":"rect","lineWidth":0},
+{"id":"sh/jydovy9c","kind":"textbox","name":"Texte","position":{"left":86,"top":338,"width":310,"height":60},"text":"React et TypeScript","style":{"fontSize":29.33,"typeface":"Arial","color":"#5146FF"},"geometry":"rect","lineWidth":0},
+{"id":"sh/yx4nmt8r","kind":"textbox","name":"Texte","position":{"left":64,"top":462,"width":350,"height":70},"text":"Formulaire et affichage","style":{"fontSize":26.67,"typeface":"Arial","color":"#536078"},"geometry":"rect","lineWidth":0},
+{"id":"sh/xwv6torm","kind":"shape","position":{"left":464,"top":260,"width":350,"height":155},"geometry":"rect","fillColor":"#F5F6FA","lineWidth":0},
+{"id":"sh/wvm5kjq1","kind":"textbox","name":"Panel heading","position":{"left":486,"top":280,"width":310,"height":42},"text":"API","style":{"fontSize":30.67,"typeface":"Arial","color":"#10182F","bold":true},"geometry":"rect","lineWidth":0},
+{"id":"sh/m54buh0r","kind":"textbox","name":"Texte","position":{"left":486,"top":338,"width":310,"height":60},"text":"Node.js et Express","style":{"fontSize":29.33,"typeface":"Arial","color":"#5146FF"},"geometry":"rect","lineWidth":0},
+{"id":"sh/n6dc3m1w","kind":"textbox","name":"Texte","position":{"left":464,"top":462,"width":350,"height":70},"text":"Session et validation","style":{"fontSize":26.67,"typeface":"Arial","color":"#536078"},"geometry":"rect","lineWidth":0},
+{"id":"sh/876twrih","kind":"shape","position":{"left":864,"top":260,"width":350,"height":155},"geometry":"rect","fillColor":"#F5F6FA","lineWidth":0},
+{"id":"sh/98fu5wj2","kind":"textbox","name":"Panel heading","position":{"left":886,"top":280,"width":310,"height":42},"text":"Données","style":{"fontSize":30.67,"typeface":"Arial","color":"#10182F","bold":true},"geometry":"rect","lineWidth":0},
+{"id":"sh/yh4bqxkf","kind":"textbox","name":"Texte","position":{"left":886,"top":338,"width":310,"height":60},"text":"MySQL / MariaDB","style":{"fontSize":29.33,"typeface":"Arial","color":"#5146FF"},"geometry":"rect","lineWidth":0},
+{"id":"sh/zidcz210","kind":"textbox","name":"Texte","position":{"left":864,"top":462,"width":350,"height":70},"text":"Stockage et relations","style":{"fontSize":26.67,"typeface":"Arial","color":"#536078"},"geometry":"rect","lineWidth":0},
+{"id":"sh/qdkbmxkj","kind":"textbox","name":"Texte","position":{"left":409,"top":220,"width":180,"height":28},"text":"Requête HTTP","style":{"fontSize":17.33,"typeface":"Arial","color":"#536078"},"geometry":"rect","lineWidth":0},
+{"id":"sh/betsv21o","kind":"textbox","name":"Texte","position":{"left":809,"top":220,"width":180,"height":28},"text":"Requête SQL","style":{"fontSize":17.33,"typeface":"Arial","color":"#536078"},"geometry":"rect","lineWidth":0},
+{"id":"sh/fi983yhg","kind":"textbox","name":"Texte","position":{"left":64,"top":575,"width":1150,"height":42},"text":"Le serveur applique les règles avant de conserver les informations.","style":{"fontSize":29.33,"typeface":"Arial","color":"#10182F","bold":true},"geometry":"rect","lineWidth":0}
+]}

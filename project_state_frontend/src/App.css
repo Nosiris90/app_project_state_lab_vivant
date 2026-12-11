@@ -1,0 +1,275 @@
+:root {
+  font-family:Arial,Helvetica,sans-serif;
+  color:#173d37;
+  background:#f6f7f2;
+  font-synthesis:none;
+  line-height:1.6;
+  font-weight:400
+}
+
+* {
+  box-sizing:border-box
+}
+
+body {
+  margin:0
+}
+
+header {
+  max-width:1160px;
+  margin:auto;
+  padding:28px 40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #cdd8cf
+}
+
+.brand {
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:-1px;
+  display:flex;
+  align-items:center;
+  gap:20px
+}
+
+.brand span {
+  font-size:12px;
+  letter-spacing:2px;
+  border-left:1px solid #839c91;
+  padding-left:20px
+}
+
+.header-note {
+  font-size:13px
+}
+
+main {
+  max-width:1080px;
+  margin:auto;
+  padding:48px 40px 24px
+}
+
+.eyebrow {
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+  margin:0 0 16px
+}
+
+h1 {
+  font-size:clamp(40px,6vw,68px);
+  line-height:1.08;
+  letter-spacing:-2px;
+  margin:0 0 22px
+}
+
+h2 {
+  font-size:24px;
+  margin:0
+}
+
+h3 {
+  font-size:24px;
+  line-height:1.3;
+  margin:22px 0 14px
+}
+
+.lead {
+  max-width:600px;
+  font-size:18px;
+  color:#48645a;
+  margin-bottom:32px
+}
+
+.notice {
+  background:#e8efdb;
+  border-left:4px solid #617d34;
+  padding:14px 20px;
+  font-size:14px
+}
+
+.categories {
+  display:flex;
+  gap:36px;
+  margin:34px 0 32px;
+  border-bottom:1px solid #cdd8cf;
+  align-items:stretch
+}
+
+.current {
+  font-size:18px;
+  font-weight:700;
+  border-bottom:3px solid #245e45;
+  display:flex;
+  align-items:center;
+  gap:30px;
+  padding:10px 0 18px
+}
+
+.future {
+  padding:10px 0 16px;
+  color:#52665e;
+  font-size:18px
+}
+
+.future small {
+  display:block;
+  font-size:12px
+}
+
+.section-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:22px
+}
+
+.section-heading>span {
+  font-size:13px
+}
+
+.projects {
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px
+}
+
+.card {
+  background:white;
+  border:1px solid #cfdbd0;
+  border-radius:8px;
+  padding:28px;
+  overflow-wrap:anywhere
+}
+
+.card p {
+  color:#48645a;
+  margin:0
+}
+
+.status {
+  display:inline-block;
+  border-radius:20px;
+  background:#e9f1e7;
+  color:#265538;
+  font-size:12px;
+  font-weight:bold;
+  padding:4px 12px
+}
+
+.status:before {
+  content:'●';
+  margin-right:7px
+}
+
+footer {
+  font-size:12px;
+  color:#52665e;
+  margin-top:48px;
+  padding-top:20px;
+  border-top:1px solid #cdd8cf
+}
+
+button {
+  font:inherit;
+  background:#245e45;
+  color:white;
+  border:0;
+  border-radius:4px;
+  padding:10px 20px;
+  cursor:pointer
+}
+
+:focus-visible {
+  outline:3px solid #bd651c;
+  outline-offset:4px
+}
+
+.error {
+  background:#fff0e7;
+  padding:20px;
+  border-left:4px solid #a34320
+}
+
+.skip {
+  position:absolute;
+  left:12px;
+  top:-100px;
+  background:white;
+  padding:12px;
+  z-index:1
+}
+
+.skip:focus {
+  top:12px
+}
+
+@media(max-width:600px) {
+  header {
+  padding:20px
+}
+
+.header-note {
+  display:none
+}
+
+main {
+  padding:32px 20px 20px
+}
+
+.projects {
+  grid-template-columns:1fr
+}
+
+.card {
+  padding:24px
+}
+
+.categories {
+  gap:25px
+}
+
+.current {
+  gap:16px
+}
+
+.section-heading h2 {
+  font-size:21px
+}
+
+.notice {
+  padding:12px 16px
+}
+
+
+}
+
+
+
+
+.categories button {
+  background:transparent;
+  color:#48645a;
+  border-radius:0;
+  border-bottom:3px solid transparent;
+  padding:12px 4px 16px;
+  font-size:18px;
+}
+.categories button[aria-pressed="true"] {
+  color:#173d37;
+  border-bottom-color:#245e45;
+  font-weight:700;
+}
+.categories button:hover { background:#e8efdb; }
+.status.termine { background:#e8edf5; color:#354d73; }
+.refresh { background:transparent; color:#245e45; border:1px solid #839c91; padding:8px 12px; }
+button:disabled { opacity:.6; cursor:wait; }
+.result-status { color:#48645a; margin-bottom:20px; }
+.section-heading { flex-wrap:wrap; }
+@media(prefers-reduced-motion:no-preference) { button { transition:background-color .15s; } }

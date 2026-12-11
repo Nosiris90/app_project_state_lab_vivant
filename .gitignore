@@ -1,0 +1,8 @@
+﻿.local-test-mysql/
+.env
+node_modules/
+dist/
+test-results/
+playwright-report/
+
+project_state_backend/uploads/

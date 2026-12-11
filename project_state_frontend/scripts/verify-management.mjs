@@ -1,0 +1,53 @@
+﻿import { chromium } from '@playwright/test';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({channel:'msedge',headless:true});
+const page=await browser.newPage({viewport:{width:1440,height:1000}});
+page.setDefaultTimeout(15000); const errors=[];page.on('pageerror',e=>errors.push(e.message));
+try {
+ await page.goto('http://127.0.0.1:5175');
+ await page.getByRole('heading',{name:'Projet manioc — démonstration'}).waitFor();
+ await page.screenshot({path:'../rapports/catalogue-desktop.png',fullPage:true});
+ await page.getByLabel('Rechercher un projet',{exact:true}).fill('patate');
+ assert.equal(await page.locator('.project-card').count(),1);
+ await page.locator('.project-card').click();
+ await page.getByRole('heading',{name:'En un regard'}).waitFor();
+ await page.screenshot({path:'../rapports/fiche-desktop.png',fullPage:true});
+ await page.getByRole('link',{name:/Espace équipe/}).click();
+ await page.getByLabel('Adresse courriel').fill('verification@example.test');
+ await page.getByLabel('Mot de passe').fill('Verification-locale-2026!');
+ await page.getByRole('button',{name:'Se connecter'}).click();
+ await page.getByRole('heading',{name:'Gérer les projets'}).waitFor();
+ await page.getByRole('link',{name:'Nouveau projet'}).click();
+ await page.getByLabel('Titre du projet').fill('Projet navigateur');
+ await page.getByLabel('Résumé public').fill('Un projet créé depuis le navigateur pour valider le parcours.');
+ await page.getByLabel('Présentation détaillée').fill('Une description vérifiée.');
+ await page.getByLabel('Publier dans le catalogue').check();
+ await page.getByRole('button',{name:'Créer le projet'}).click();
+ await page.getByRole('heading',{name:'Faire avancer le projet.'}).waitFor();
+ await page.getByLabel('Nouvelle étape').fill('Validation collective');
+ await page.getByRole('button',{name:'Ajouter l’étape'}).click();
+ await page.getByLabel('Validation collective').check();
+ await page.getByRole('combobox').selectOption('termine');
+ await page.getByRole('button',{name:'Enregistrer les modifications'}).click();
+ await page.getByText('Les modifications ont été enregistrées.').waitFor();
+ await page.screenshot({path:'../rapports/administration-desktop.png',fullPage:true});
+ await page.getByRole('link',{name:'Tableau de bord'}).click();
+ const row=page.getByRole('row').filter({hasText:'Projet navigateur'});
+ await row.getByRole('link',{name:'Voir'}).click();
+ await page.getByRole('heading',{name:'Projet navigateur'}).waitFor();
+ await page.getByText('Validation collective',{exact:true}).waitFor();
+ assert.equal(await page.locator('progress').getAttribute('value'),'100');
+ await page.getByRole('link',{name:/Espace équipe/}).click();
+ await page.getByRole('row').filter({hasText:'Projet navigateur'}).getByRole('button',{name:'Supprimer'}).click();
+ await page.getByRole('button',{name:'Confirmer la suppression'}).click();
+ await page.getByRole('dialog').waitFor({state:'hidden'});
+ await page.getByRole('button',{name:'Déconnexion'}).click();
+ await page.getByRole('heading',{name:'Des idées partagées.' ,exact:false}).waitFor();
+ await page.setViewportSize({width:390,height:844});
+ await page.screenshot({path:'../rapports/catalogue-mobile.png',fullPage:true});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+ assert.deepEqual(errors,[]);
+ console.log('PASS : recherche, fiche, connexion, création, publication, étape, statut terminé, suppression, déconnexion, mobile sans débordement, aucune erreur navigateur.');
+} catch(e) { console.log('Failed at URL',page.url(),e.message); await page.screenshot({path:'../rapports/browser-failure.png',fullPage:true}); throw e; } finally {await browser.close()}
+
+
